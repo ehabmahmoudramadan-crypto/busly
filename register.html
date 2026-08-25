@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إنشاء حساب | Busly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/api.js"></script>
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+      </span>
+      <span>Busly <span style="color:var(--gold);">باصلي</span></span>
+    </div>
+
+    <h1>إنشاء حساب جديد</h1>
+    <p class="sub">افتح حسابك كطالب وابدأ احجز رحلاتك فوراً</p>
+
+    <div class="auth-err" id="err"></div>
+    <div class="auth-ok" id="ok"></div>
+
+    <form class="form-grid" onsubmit="register(); return false;">
+      <div class="form-field full">
+        <label>الاسم بالكامل</label>
+        <input id="rName" type="text" placeholder="مثال: أحمد محمد علي" required />
+      </div>
+
+      <div class="form-field">
+        <label>رقم الهاتف</label>
+        <input id="rPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" required />
+      </div>
+
+      <div class="form-field">
+        <label>كلمة المرور</label>
+        <input id="rPass" type="password" placeholder="••••••" required />
+      </div>
+
+      <div class="form-field">
+        <label>الجامعة</label>
+        <select id="rUni">
+          <option>جامعة سفنكس</option>
+          <option>الجامعة الأهلية</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>محطة الصعود</label>
+        <select id="rStation">
+          <option>طما</option><option>النخيلة</option><option>المطرانية</option>
+          <option>عباد الرحمن</option><option>أول البلد</option><option>الفليو</option>
+          <option>باقور</option><option>المطيعة</option><option>أولاد ابراهيم</option>
+        </select>
+      </div>
+
+      <div class="form-field full">
+        <button type="submit" class="btn btn-gold auth-btn">إنشاء الحساب</button>
+      </div>
+    </form>
+
+    <p class="auth-link">عندك حساب بالفعل؟ <a href="login.html">سجل الدخول</a></p>
+    <p class="auth-note">المحطة دي هتكون محطة الصعود الافتراضية ليك في كل حجوزاتك.</p>
+  </div>
+
+  <script>
+    function register() {
+      const name = document.getElementById("rName").value.trim();
+      const phone = document.getElementById("rPhone").value.trim();
+      const pass = document.getElementById("rPass").value.trim();
+      const uni = document.getElementById("rUni").value;
+      const station = document.getElementById("rStation").value;
+
+      const err = document.getElementById("err");
+      const ok = document.getElementById("ok");
+      err.textContent = "";
+      ok.textContent = "";
+
+      if (!name || !phone || !pass) {
+        err.textContent = "من فضلك املأ كل الحقول.";
+        return;
+      }
+      if (!/^01\d{9}$/.test(phone)) {
+        err.textContent = "رقم الهاتف لازم يبقى 11 رقم يبدأ بـ 01.";
+        return;
+      }
+
+      const btn = document.querySelector("button[type=submit]");
+      btn.disabled = true;
+      api.post("/api/auth/register", { name: name, phone: phone, pass: pass, university: uni, station: station })
+        .then(function () {
+          ok.textContent = "تم إنشاء الحساب ✓ جاري تحويلك لداشبوردك...";
+          setTimeout(function () { location.href = "student.html"; }, 900);
+        })
+        .catch(function (e) {
+          err.textContent = e.message;
+          btn.disabled = false;
+        });
+    }
+  </script>
+
+</body>
+</html>

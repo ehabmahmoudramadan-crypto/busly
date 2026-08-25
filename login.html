@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول | Busly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/api.js"></script>
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+      </span>
+      <span>Busly <span style="color:var(--gold);">باصلي</span></span>
+    </div>
+
+    <h1>تسجيل الدخول</h1>
+    <p class="sub">اختار دورك وادخل بياناتك عشان نوصل لصفحتك</p>
+
+    <div class="role-switch">
+      <button type="button" class="role-btn active" id="roleStudent" onclick="setRole('student')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        طالب
+      </button>
+      <button type="button" class="role-btn" id="roleAdmin" onclick="setRole('admin')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>
+        أدمن
+      </button>
+    </div>
+
+    <div class="auth-err" id="err"></div>
+
+    <form class="form-grid" onsubmit="login(); return false;">
+      <div class="form-field full">
+        <label id="userLabel">رقم الهاتف</label>
+        <input id="userId" type="text" dir="ltr" placeholder="01xxxxxxxxx" required />
+      </div>
+
+      <div class="form-field full">
+        <label>كلمة المرور</label>
+        <input id="pass" type="password" placeholder="••••••" required />
+      </div>
+
+      <div class="form-field full">
+        <button type="submit" class="btn btn-gold auth-btn">تسجيل الدخول</button>
+      </div>
+    </form>
+
+    <p class="auth-link" id="registerLink">لسه معندكش حساب؟ <a href="register.html">أنشئ حساب جديد</a></p>
+    <p class="auth-note" id="demoNote">حسابك انت بس — أنشئه من صفحة التسجيل.</p>
+  </div>
+
+  <script>
+    const ROLES = {
+      student: {
+        label: "رقم الهاتف",
+        placeholder: "01xxxxxxxxx",
+        note: "حسابك انت بس — أنشئه من صفحة التسجيل.",
+        showRegister: true,
+        action: function (user, pass) { return api.post("/api/auth/login", { phone: user, pass: pass }); },
+        redirect: "student.html"
+      },
+      admin: {
+        label: "اسم المستخدم",
+        placeholder: "admin1",
+        note: "كلمات مرور الأدمن محفوظة في ملف <b>admin-credentials.txt</b>",
+        showRegister: false,
+        action: function (user, pass) { return api.post("/api/auth/admin-login", { username: user, pass: pass }); },
+        redirect: "admin.html"
+      }
+    };
+
+    let role = "student";
+
+    function setRole(r) {
+      role = r;
+      ["student", "admin"].forEach(function (k) {
+        document.getElementById("role" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("active", k === r);
+      });
+      const cfg = ROLES[r];
+      document.getElementById("userLabel").textContent = cfg.label;
+      document.getElementById("userId").placeholder = cfg.placeholder;
+      document.getElementById("demoNote").innerHTML = cfg.note;
+      document.getElementById("registerLink").style.display = cfg.showRegister ? "" : "none";
+    }
+
+    function login() {
+      const user = document.getElementById("userId").value.trim();
+      const pass = document.getElementById("pass").value.trim();
+      const err = document.getElementById("err");
+      err.textContent = "";
+      const cfg = ROLES[role];
+
+      cfg.action(user, pass)
+        .then(function () { location.href = cfg.redirect; })
+        .catch(function (e) { err.textContent = e.message; });
+    }
+  </script>
+
+</body>
+</html>
