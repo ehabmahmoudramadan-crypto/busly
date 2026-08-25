@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | Busly Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/api.js"></script>
+</head>
+<body>
+
+  <!-- ================= LOGIN GATE ================= -->
+  <div class="login-gate" id="loginGate">
+    <div class="login-box">
+      <div class="login-brand">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+        </span>
+        <span>Busly <span style="color:var(--gold);">باصلي</span></span>
+      </div>
+      <h2>دخول لوحة التحكم</h2>
+      <p>اختر حساب المدير وأدخل كلمة المرور</p>
+      <div class="login-accounts" id="loginAccounts"></div>
+      <div class="login-error" id="loginError"></div>
+      <p class="login-note">كلمات مرور الأدمن محفوظة في ملف <b>admin-credentials.txt</b> — اسأل المدير عنها.</p>
+    </div>
+  </div>
+
+  <div class="admin-shell" id="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="admin-sidebar">
+      <a href="index.html" class="brand" style="margin-bottom:22px;">
+        <span class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+        </span>
+        <span class="brand-name">Busly <span>باصلي</span></span>
+      </a>
+
+      <div class="admin-profile">
+        <span class="admin-avatar" id="adminAvatar">أ</span>
+        <div>
+          <strong id="adminName">أدمن</strong>
+          <small id="adminRole">مدير النظام</small>
+        </div>
+      </div>
+
+      <nav class="admin-menu">
+        <a href="#" class="active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
+          الرئيسية
+        </a>
+        <a href="#ownersPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+          الباصات والمالكين
+        </a>
+        <a href="#studentsPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          الطلاب المسجلين
+        </a>
+        <a href="#recent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          الحجوزات
+        </a>
+        <a href="#subsPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          المشتركين
+        </a>
+        <a href="#messagesPanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          الرسائل
+        </a>
+        <a href="#schedule">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          المواعيد
+        </a>
+      </nav>
+
+      <button type="button" class="admin-logout" style="width:100%;text-align:right;" onclick="logout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        تسجيل الخروج
+      </button>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="admin-main">
+      <div class="admin-head">
+        <div>
+          <h1>الرئيسية</h1>
+          <p>نظرة عامة على أداء خدمة باصلي اليوم.</p>
+        </div>
+        <div class="admin-date" id="todayLabel">📅</div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          <div>
+            <div class="kpi-num" id="kpiBookings">0</div>
+            <div class="kpi-lbl">إجمالي الحجوزات</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 2v20M2 12h20"/></svg>
+          </span>
+          <div>
+            <div class="kpi-num" id="kpiRevenue">0 ج.م</div>
+            <div class="kpi-lbl">إيرادات الحجوزات</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <div>
+            <div class="kpi-num" id="kpiStudents">0</div>
+            <div class="kpi-lbl">طالب مسجل</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-icon cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </span>
+          <div>
+            <div class="kpi-num" id="kpiSubs">0</div>
+            <div class="kpi-lbl">اشتراك نشط</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS -->
+      <div class="admin-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>الحجوزات اليومية</h3>
+            <span class="range">آخر 7 أيام</span>
+          </div>
+          <div class="chart">
+            <div class="chart-y" id="chartY"></div>
+            <div class="chart-bars" id="chartBars"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>الباصات على الخريطة</h3>
+            <span class="pill pill-green" id="busesPill">● 9 باص</span>
+          </div>
+          <div class="map-widget">
+            <div class="map-street" style="width:9px;height:100%;left:22%;top:0;border-radius:6px;"></div>
+            <div class="map-street" style="width:7px;height:100%;left:48%;top:0;"></div>
+            <div class="map-street" style="width:7px;height:100%;left:74%;top:0;"></div>
+            <div class="map-street" style="width:100%;height:9px;top:30%;right:0;"></div>
+            <div class="map-street" style="width:100%;height:8px;top:62%;right:0;"></div>
+            <div class="map-street" style="width:100%;height:7px;bottom:10%;right:0;"></div>
+
+            <div class="bus-marker" style="top:12%;left:30%;"><span>Bus 01</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </div>
+            <div class="bus-marker" style="top:42%;left:18%;"><span>Bus 07</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </div>
+            <div class="bus-marker" style="top:22%;left:60%;"><span>Bus 04</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </div>
+            <div class="bus-marker" style="top:70%;left:40%;"><span>Bus 05</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </div>
+            <div class="bus-marker" style="top:80%;left:80%;"><span>Bus 03</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </div>
+            <div class="bus-marker" style="top:55%;left:70%;"><span>Bus 08</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-1"/><path d="M4 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OWNERS -->
+      <div class="section-head" id="ownersPanel">
+        <h3>الباصات والمالكين</h3>
+        <a href="owners.html" class="btn btn-navy btn-sm">عرض المحطات ⬅</a>
+      </div>
+      <div class="owners-grid" id="ownersGrid"></div>
+
+      <!-- STUDENTS -->
+      <div class="section-head" id="studentsPanel">
+        <h3>الطلاب المسجلين</h3>
+        <span class="pill pill-gray" id="studentsPill">0 طالب</span>
+      </div>
+      <div class="panel" style="padding:0;">
+        <div id="studentsTable"></div>
+      </div>
+
+      <!-- RECENT BOOKINGS -->
+      <div class="section-head" id="recent">
+        <h3>كل الحجوزات</h3>
+        <span class="pill pill-green" id="recentPill">محدث لحظياً</span>
+      </div>
+      <div class="panel" style="padding:0;">
+        <div id="recentTable"></div>
+      </div>
+
+      <!-- SUBS -->
+      <div class="section-head" id="subsPanel">
+        <h3>المشتركون النشطون</h3>
+        <span class="pill pill-gray" id="subsPill">0 اشتراك</span>
+      </div>
+      <div class="panel" style="padding:0;">
+        <div id="subsTable"></div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="section-head" id="messagesPanel">
+        <h3>رسائل التواصل</h3>
+        <span class="pill pill-gray" id="messagesPill">0 رسالة</span>
+      </div>
+      <div class="panel" style="padding:0;">
+        <div id="messagesTable"></div>
+      </div>
+
+      <!-- ================= SCHEDULE MANAGER ================= -->
+      <div class="section-head" id="schedule">
+        <h3>إدارة المواعيد</h3>
+        <span class="pill pill-green">● التغييرات تظهر فوراً للطلاب</span>
+      </div>
+      <div class="panel">
+        <div class="schedule-grid">
+          <div class="schedule-col">
+            <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"><path d="M22 10L12 2 2 10v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z"/></svg> مواعيد الوصول المتاحة</h4>
+            <div class="time-list" id="arriveList"></div>
+            <div class="add-time">
+              <input id="newArrive" placeholder="أضف معاد جديد... مثال: 7:00 ص" />
+              <button type="button" onclick="addTime('arrive')">+</button>
+            </div>
+          </div>
+          <div class="schedule-col">
+            <h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></svg> مواعيد العودة المتاحة</h4>
+            <div class="time-list" id="backList"></div>
+            <div class="add-time">
+              <input id="newBack" placeholder="أضف معاد جديد... مثال: 6:00 م" />
+              <button type="button" onclick="addTime('back')">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    const ADMINS = [
+      { name: "أدمن 1", role: "مدير الحجوزات", username: "admin1" },
+      { name: "أدمن 2", role: "مدير المواعيد", username: "admin2" },
+      { name: "أدمن 3", role: "مدير النظام", username: "admin3" }
+    ];
+
+    let schedule = { arrive: [], back: [] };
+
+    const STATION_OFFSETS = {
+      "طما": 120,
+      "النخيلة": 85,
+      "المطرانية": 80,
+      "عباد الرحمن": 75,
+      "أول البلد": 75,
+      "الفليو": 70,
+      "باقور": 60,
+      "المطيعة": 50,
+      "أولاد ابراهيم": 40
+    };
+
+    function minutesBefore(arriveTime, mins) {
+      const m = String(arriveTime).match(/^(\d+):(\d+)\s*(ص|م)$/);
+      if (!m) return null;
+      let h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      if (m[3] === "م" && h !== 12) h += 12;
+      if (m[3] === "ص" && h === 12) h = 0;
+      const total = ((h * 60 + min - mins) % 1440 + 1440) % 1440;
+      const hh = Math.floor(total / 60);
+      const mm = total % 60;
+      const suf = hh >= 12 ? "م" : "ص";
+      const h12 = hh % 12 === 0 ? 12 : hh % 12;
+      return h12 + ":" + ("0" + mm).slice(-2) + " " + suf;
+    }
+
+    function stationDeparture(from, arriveTime) {
+      const off = STATION_OFFSETS[from];
+      if (!off) return null;
+      return minutesBefore(arriveTime, off);
+    }
+
+    /* ---------- Login ---------- */
+    function renderLogin() {
+      document.getElementById("loginAccounts").innerHTML = ADMINS.map(function (a, i) {
+        return '<div class="login-account">' +
+          '<span class="la-avatar">' + (i + 1) + '</span>' +
+          '<div class="la-info"><strong>' + a.name + '</strong><small>' + a.role + '</small></div>' +
+          '<input id="pass' + i + '" type="password" placeholder="كلمة المرور" onkeydown="if(event.key===\'Enter\')login(' + i + ')" />' +
+          '<button type="button" class="la-btn" onclick="login(' + i + ')">دخول</button>' +
+        '</div>';
+      }).join("");
+    }
+
+    function login(i) {
+      const pass = document.getElementById("pass" + i).value;
+      document.getElementById("loginError").textContent = "";
+      api.post("/api/auth/admin-login", { username: ADMINS[i].username, pass: pass })
+        .then(function (r) {
+          showApp(r.user);
+          loadDashboard();
+        })
+        .catch(function (e) {
+          document.getElementById("loginError").textContent = e.message;
+        });
+    }
+
+    function logout() {
+      api.post("/api/auth/logout", {})
+        .catch(function () {})
+        .finally(function () { showLogin(); });
+    }
+
+    function showLogin() {
+      renderLogin();
+      document.getElementById("loginGate").style.display = "flex";
+      document.getElementById("app").style.display = "none";
+    }
+
+    function showApp(admin) {
+      document.getElementById("adminName").textContent = admin.name;
+      document.getElementById("adminRole").textContent = admin.role;
+      document.getElementById("adminAvatar").textContent = admin.username.charAt(5);
+      document.getElementById("todayLabel").textContent = "📅 " + new Date().toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("loginGate").style.display = "none";
+      document.getElementById("app").style.display = "flex";
+    }
+
+    /* ---------- Dashboard ---------- */
+    function loadDashboard() {
+      api.get("/api/admin/dashboard").then(function (d) {
+        document.getElementById("kpiBookings").textContent = d.totalBookings;
+        document.getElementById("kpiRevenue").textContent = d.revenue + " ج.م";
+        document.getElementById("kpiStudents").textContent = d.students;
+        document.getElementById("kpiSubs").textContent = d.activeSubs;
+        document.getElementById("busesPill").textContent = "● 9 باص";
+        schedule = d.schedule;
+        renderSchedule();
+        renderChart(d.daily);
+        renderOwners(d.owners);
+        renderStudents(d.studentList);
+        renderRecent(d.allBookings);
+        renderSubs(d.subs);
+        renderMessages(d.messages);
+      }).catch(function () { /* keep */ });
+    }
+
+    function renderChart(daily) {
+      const max = Math.max.apply(null, daily.map(function (d) { return d.count; }).concat([5]));
+      const labels = [max, Math.max(1, Math.round(max * 0.75)), Math.max(1, Math.round(max / 2)), Math.max(1, Math.round(max / 4)), 0];
+      document.getElementById("chartY").innerHTML = labels.map(function (v) { return "<span>" + v + "</span>"; }).join("");
+
+      const days = ["الجمعة", "الخميس", "الأربعاء", "الثلاثاء", "الإثنين", "الأحد", "السبت"];
+      document.getElementById("chartBars").innerHTML = daily.map(function (d) {
+        const name = new Date(d.day + "T00:00:00").toLocaleDateString("ar-EG", { weekday: "long" });
+        const pct = d.count === 0 ? 3 : Math.max(8, Math.round((d.count / max) * 100));
+        return '<div class="chart-col">' +
+          '<div class="chart-bar' + (d.day === new Date().toISOString().slice(0, 10) ? ' today' : '') + '" style="height:' + pct + '%;"><span class="val">' + d.count + '</span></div>' +
+          '<span>' + name + '</span>' +
+        '</div>';
+      }).join("");
+    }
+
+    function renderOwners(owners) {
+      document.getElementById("ownersGrid").innerHTML = owners.map(function (o) {
+        return '<div class="owner-mini-card">' +
+          '<strong>' + o.name + '</strong>' +
+          '<span class="pill pill-green">' + o.buses.length + ' باصات</span>' +
+          '<div class="owner-mini-buses">' + o.buses.map(function (b) { return "<span>" + b + "</span>"; }).join("") + '</div>' +
+          '<div class="owner-mini-nums"><span>حجوزات: <b>' + o.count + '</b></span><span>إيراد: <b>' + o.revenue + ' ج.م</b></span></div>' +
+        '</div>';
+      }).join("");
+    }
+
+    function renderStudents(students) {
+      document.getElementById("studentsPill").textContent = students.length + " طالب";
+      if (!students.length) {
+        document.getElementById("studentsTable").innerHTML = '<div class="empty-state" style="border:none;">مفيش طلاب مسجلين لسه — أي طالب يعمل حساب هيظهر هنا فوراً.</div>';
+        return;
+      }
+      document.getElementById("studentsTable").innerHTML =
+        '<table style="width:100%;border-collapse:collapse;font-size:14px;">' +
+        '<thead><tr style="color:var(--text-muted);font-size:12.5px;text-align:right;">' +
+          '<th style="padding:10px 12px;">الاسم</th><th style="padding:10px 12px;">رقم الهاتف</th><th style="padding:10px 12px;">الجامعة</th><th style="padding:10px 12px;">المحطة</th><th style="padding:10px 12px;">الحجوزات</th><th style="padding:10px 12px;">الاشتراك</th><th style="padding:10px 12px;">سجل في</th>' +
+        '</tr></thead><tbody>' +
+        students.map(function (s) {
+          return '<tr style="border-top:1px solid var(--border);">' +
+            '<td style="padding:12px;"><b>' + s.name + '</b></td>' +
+            '<td style="padding:12px;" dir="ltr">' + s.phone + '</td>' +
+            '<td style="padding:12px;color:var(--text-muted);">' + s.university + '</td>' +
+            '<td style="padding:12px;color:var(--text-muted);">' + s.station + '</td>' +
+            '<td style="padding:12px;"><b>' + s.bookingsCount + '</b></td>' +
+            '<td style="padding:12px;">' + (s.subscription ? '<span class="pill pill-green">' + s.subscription + '</span>' : '<span class="pill pill-gray">لا يوجد</span>') + '</td>' +
+            '<td style="padding:12px;color:var(--text-muted);">' + new Date(s.created_at).toLocaleDateString("ar-EG") + '</td>' +
+          '</tr>';
+        }).join("") + '</tbody></table>';
+    }
+
+    function renderRecent(recent) {
+      document.getElementById("recentPill").textContent = recent.length + " حجز";
+      if (!recent.length) {
+        document.getElementById("recentTable").innerHTML = '<div class="empty-state" style="border:none;">مفيش حجوزات لسه.</div>';
+        return;
+      }
+      document.getElementById("recentTable").innerHTML =
+        '<table style="width:100%;border-collapse:collapse;font-size:14px;">' +
+        '<thead><tr style="color:var(--text-muted);font-size:12.5px;text-align:right;">' +
+          '<th style="padding:10px 12px;">الطالب</th><th style="padding:10px 12px;">المسار</th><th style="padding:10px 12px;">الباص</th><th style="padding:10px 12px;">الموعد</th><th style="padding:10px 12px;">السعر</th><th style="padding:10px 12px;">الحالة</th>' +
+        '</tr></thead><tbody>' +
+        recent.map(function (b) {
+          return '<tr style="border-top:1px solid var(--border);">' +
+            '<td style="padding:12px;"><b>' + b.studentName + '</b></td>' +
+            '<td style="padding:12px;color:var(--text-muted);">' + b.from + ' - ' + b.to + '</td>' +
+            '<td style="padding:12px;">' + b.bus + '</td>' +
+            '<td style="padding:12px;color:var(--text-muted);">الوصول ' + b.arrive + (b.type !== "عودة فقط" && stationDeparture(b.from, b.arrive) ? ' / ركوب ' + b.from + ' ' + stationDeparture(b.from, b.arrive) : '') + '</td>' +
+            '<td style="padding:12px;"><b>' + b.price + ' ج.م</b></td>' +
+            '<td style="padding:12px;"><span class="pill pill-green">مؤكد</span></td>' +
+          '</tr>';
+        }).join("") + '</tbody></table>';
+    }
+
+    function renderSubs(subs) {
+      document.getElementById("subsPill").textContent = subs.length + " اشتراك";
+      if (!subs.length) {
+        document.getElementById("subsTable").innerHTML = '<div class="empty-state" style="border:none;">مفيش اشتراكات نشطة.</div>';
+        return;
+      }
+      document.getElementById("subsTable").innerHTML =
+        '<table style="width:100%;border-collapse:collapse;font-size:14px;">' +
+        '<thead><tr style="color:var(--text-muted);font-size:12.5px;text-align:right;">' +
+          '<th style="padding:10px 12px;">الطالب</th><th style="padding:10px 12px;">الباقة</th><th style="padding:10px 12px;">السعر</th><th style="padding:10px 12px;">يبدأ</th><th style="padding:10px 12px;">ينتهي</th>' +
+        '</tr></thead><tbody>' +
+        subs.map(function (s) {
+          return '<tr style="border-top:1px solid var(--border);">' +
+            '<td style="padding:12px;"><b>' + s.studentName + '</b></td>' +
+            '<td style="padding:12px;">' + s.plan + '</td>' +
+            '<td style="padding:12px;">' + s.price + ' ج.م</td>' +
+            '<td style="padding:12px;color:var(--text-muted);">' + s.start_date + '</td>' +
+            '<td style="padding:12px;color:var(--text-muted);">' + s.end_date + '</td>' +
+          '</tr>';
+        }).join("") + '</tbody></table>';
+    }
+
+    function renderMessages(messages) {
+      document.getElementById("messagesPill").textContent = messages.length + " رسالة";
+      if (!messages.length) {
+        document.getElementById("messagesTable").innerHTML = '<div class="empty-state" style="border:none;">مفيش رسائل وصلت لسه.</div>';
+        return;
+      }
+      document.getElementById("messagesTable").innerHTML = messages.map(function (m) {
+        return '<div class="msg-row">' +
+          '<div><b>' + m.name + '</b> <span style="color:var(--text-muted);font-size:12.5px;">' + m.phone + '</span></div>' +
+          '<p>' + m.message + '</p>' +
+          '<small style="color:var(--text-muted);">' + new Date(m.created_at).toLocaleString("ar-EG") + '</small>' +
+        '</div>';
+      }).join("");
+    }
+
+    /* ---------- Schedule manager ---------- */
+    function renderSchedule() {
+      const chip = function (v, kind) {
+        return '<span class="time-chip">' + v +
+          '<button type="button" onclick="removeTime(\'' + kind + '\',\'' + v.replace(/'/g, "\\'") + '\')">×</button></span>';
+      };
+      document.getElementById("arriveList").innerHTML = (schedule.arrive || []).map(function (v) { return chip(v, "arrive"); }).join("") || '<span class="pill pill-orange">لا توجد مواعيد</span>';
+      document.getElementById("backList").innerHTML = (schedule.back || []).map(function (v) { return chip(v, "back"); }).join("") || '<span class="pill pill-orange">لا توجد مواعيد</span>';
+    }
+
+    function saveSchedule() {
+      return api.put("/api/schedule", schedule).then(function (s) { schedule = s; renderSchedule(); });
+    }
+
+    function addTime(kind) {
+      const id = kind === "arrive" ? "newArrive" : "newBack";
+      const input = document.getElementById(id);
+      const v = input.value.trim();
+      if (!v) return;
+      if (schedule[kind].indexOf(v) === -1) schedule[kind].push(v);
+      input.value = "";
+      saveSchedule();
+    }
+
+    function removeTime(kind, v) {
+      schedule[kind] = schedule[kind].filter(function (t) { return t !== v; });
+      saveSchedule();
+    }
+
+    setInterval(function () { loadDashboard(); }, 10000);
+
+    /* ---------- Init ---------- */
+    api.get("/api/auth/me").then(function (r) {
+      if (r.user && r.user.username) {
+        const admin = ADMINS.find(function (a) { return a.username === r.user.username; }) || r.user;
+        showApp(admin);
+        loadDashboard();
+      } else {
+        showLogin();
+      }
+    }).catch(function () { showLogin(); });
+  </script>
+
+</body>
+</html>
