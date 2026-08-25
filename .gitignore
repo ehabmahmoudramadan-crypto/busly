@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets & generated credentials
+admin-credentials.txt
+.env
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
