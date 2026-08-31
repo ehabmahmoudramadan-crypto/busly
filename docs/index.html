@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Busly — Smart Transport Booking Platform</title>
+  <meta name="description" content="Busly — a smart transport booking platform for university students: ticket booking, live bus-station tracking, subscriptions and role-based dashboards.">
+  <style>
+    :root {
+      --bg: #080808;
+      --bg-raised: #0f0f0e;
+      --ink: #f1efe9;
+      --muted: #9a9891;
+      --faint: #5c5b54;
+      --line: #23231e;
+      --accent: #ff4a3d;
+      --accent-soft: rgba(255,74,61,.12);
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", monospace;
+      --ease: cubic-bezier(.16,1,.3,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); letter-spacing: .08em; }
+    .accent { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .faint { color: var(--faint); }
+
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,8,8,.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .nav a { font: 500 12px var(--mono); color: var(--muted); padding: 6px 0; transition: color .3s var(--ease); }
+    .nav a:hover { color: var(--accent); }
+    .brand { font-weight: 700 !important; font-size: 15px !important; color: var(--ink) !important; }
+    .brand span { color: var(--accent); }
+
+    .hero { padding: clamp(72px, 12vh, 120px) 0 64px; border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+    .hero::after {
+      content: ""; position: absolute; top: -20%; right: -10%;
+      width: 50vw; height: 50vw; pointer-events: none;
+      background: radial-gradient(circle, var(--accent-soft), transparent 62%); opacity: .9;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 500 11px var(--mono); letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 6rem);
+      line-height: .94; letter-spacing: -.05em; text-transform: uppercase;
+      margin: 26px 0 0;
+    }
+    .sub { max-width: 46ch; font-size: clamp(1rem, 1.3vw, 1.2rem); color: var(--muted); margin: 28px 0 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+    .badge {
+      font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px;
+    }
+    .badge.hl { color: var(--accent); border-color: var(--accent); }
+
+    section { padding: clamp(56px, 9vh, 96px) 0; border-bottom: 1px solid var(--line); }
+    .sechead { font: 500 11px var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-bottom: 30px; }
+    h2 { font-size: clamp(1.6rem, 3.4vw, 2.6rem); letter-spacing: -.03em; margin: 0 0 26px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 10px; padding: 24px;
+      transition: border-color .4s var(--ease), transform .4s var(--ease);
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .card .ico { font: 800 20px var(--mono); color: var(--accent); }
+    .card h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: .03em; margin: 16px 0 8px; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 16px; }
+    .role { border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+    .role b { display: block; font: 700 14px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+    .role span { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+    .stack { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .stack .badge:hover { color: var(--accent); border-color: var(--accent); }
+
+    .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+    .flow li { border-top: 1px solid var(--line); padding-top: 18px; }
+    .flow .n { font: 700 12px var(--mono); color: var(--accent); }
+    .flow b { display: block; margin: 10px 0 6px; font-size: 1rem; }
+    .flow p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .cta { text-align: center; }
+    .btn {
+      display: inline-block; font: 600 13px var(--mono); letter-spacing: .14em; text-transform: uppercase;
+      color: var(--bg); background: var(--ink); border-radius: 999px; padding: 18px 34px;
+      transition: transform .3s var(--ease), background .3s var(--ease);
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--accent); color: #0a0a0a; }
+    .note { margin-top: 18px; font: 500 12px var(--mono); letter-spacing:.06em; color: var(--faint); }
+
+    footer { padding: 36px 0; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top">Bus<span>/</span>ly</a>
+      <div style="display:flex;gap:24px">
+        <a href="#features">Features</a>
+        <a href="#roles">Roles</a>
+        <a href="#structure">Flow</a>
+        <a href="#stack">Stack</a>
+        <a href="https://github.com/ehabmahmoudramadan-crypto/busly" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <span class="chip"><span class="dot"></span> Smart transport · Booking platform</span>
+      <h1>Busly</h1>
+      <p class="sub">
+        A smart transport booking platform built for university students — ticket booking, live bus-station
+        tracking, monthly subscriptions and role-based dashboards for students, owners and admins.
+      </p>
+      <div class="badges">
+        <span class="badge hl">Full-stack</span>
+        <span class="badge">Node.js + Express</span>
+        <span class="badge">SQLite</span>
+        <span class="badge">JWT auth</span>
+        <span class="badge">3 role dashboards</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sechead">01 / Features</div>
+      <h2>Built to move students reliably.</h2>
+      <div class="grid">
+        <div class="card"><span class="ico">🎫</span><h3>Ticket booking</h3><p>Book bus tickets through a clear, guided flow with validation and confirmation.</p></div>
+        <div class="card"><span class="ico">📍</span><h3>Live tracking</h3><p>Bus-station status refreshes automatically every 10 seconds for real-time awareness.</p></div>
+        <div class="card"><span class="ico">📅</span><h3>Subscriptions</h3><p>Monthly student passes managed cleanly through role-specific workflows.</p></div>
+        <div class="card"><span class="ico">🔐</span><h3>Secure auth</h3><p>JWT in httpOnly cookies with passwords hashed via bcrypt.</p></div>
+        <div class="card"><span class="ico">🧭</span><h3>3 dashboards</h3><p>Dedicated student, owner and admin consoles on one shared data model.</p></div>
+        <div class="card"><span class="ico">📱</span><h3>Mobile UI demo</h3><p>An app-style mobile interface showing the future native direction.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles">
+    <div class="wrap">
+      <div class="sechead">02 / Roles</div>
+      <h2>One product, three clear audiences.</h2>
+      <div class="roles">
+        <div class="role"><b>Student</b><span>Browse schedules, book tickets, manage subscriptions and track the bus.</span></div>
+        <div class="role"><b>Owner</b><span>Manage bus schedules and view bookings for the routes they own.</span></div>
+        <div class="role"><b>Admin</b><span>Full administration — schedules, stations, operators and overview reporting.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="structure">
+    <div class="wrap">
+      <div class="sechead">03 / Flow</div>
+      <h2>From schedule to seat, end to end.</h2>
+      <ul class="flow">
+        <li><span class="n">S1</span><b>Browse</b><p>Students view routes and schedules, owners manage their lines.</p></li>
+        <li><span class="n">S2</span><b>Book</b><p>A validated booking flow confirms the seat with live station context.</p></li>
+        <li><span class="n">S3</span><b>Track</b><p>Station status updates in real time so riders know where the bus is.</p></li>
+        <li><span class="n">S4</span><b>Manage</b><p>Admins and owners monitor operations through dedicated dashboards.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="sechead">04 / Stack</div>
+      <h2>Technologies.</h2>
+      <div class="stack">
+        <span class="badge">Node.js 20</span>
+        <span class="badge">Express 5</span>
+        <span class="badge">SQLite · better-sqlite3</span>
+        <span class="badge">JWT · bcrypt</span>
+        <span class="badge">httpOnly cookies</span>
+        <span class="badge">Vanilla HTML/CSS/JS</span>
+        <span class="badge">REST API</span>
+      </div>
+      <p class="muted" style="margin-top:20px;max-width:52ch">
+        A full REST API with <span class="accent mono">httpOnly</span> cookie auth, hashed passwords and a
+        SQLite data layer — the interface and backend shipped together as one product.
+      </p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Explore the source.</h2>
+      <a class="btn" href="https://github.com/ehabmahmoudramadan-crypto/busly" target="_blank" rel="noopener">View on GitHub ↗</a>
+      <div class="note mono">Note · Busly runs on a Node backend — the interactive app needs the server. This is a static showcase.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>Busly · Smart transport booking</span>
+      <span>Built by Ehab Mahmoud</span>
+    </div>
+  </footer>
+
+</body>
+</html>
